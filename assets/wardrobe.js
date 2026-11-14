@@ -34,6 +34,7 @@
   var wearing = null;                       // 主页看板娘正在穿的 { c, o }
   var mainAlive = false;                    // 主页是否开着（收到过它的广播）
   var app = null, preview = null, previewSeq = 0;
+  var thumbModel = null;                    // 缩略图复用的模型实例：同一个角色只下载一次 moc，之后只换贴图
   var thumbs = {};                          // "c-o" -> dataURL
 
   function readState() {
@@ -243,17 +244,11 @@
 
   /* ======================= Live2D：加载 / 取景 ======================= */
   // still=true：缩略图用，去掉动作 / 表情（否则模型销毁后异步加载完的动作还会去启动，控制台报错）
-  function loadModelFor(c, o, opts, still) {
-    var of = outfit(c, o);
-    var url = base + of.model + '/index.json';
-    return fetch(url)
-      .then(function (r) { if (!r.ok) throw new Error('index.json HTTP ' + r.status); return r.json(); })
-      .then(function (json) {
-        json.url = url;
-        if (of.textures) json.textures = of.textures.slice();
-        if (still) { delete json.motions; delete json.expressions; }
-        return PIXI.live2d.Live2DModel.from(json, opts);
-      });
+  // reuse：上一次用的 Live2DModel。同一个模型目录（比如 Tia 的 63 件全在 Potion-Maker/Tia）
+  //        贴图数量一致时只替换 textures[i]，不重新下载 moc、不重新初始化模型。
+  // 返回 Promise<{ model, fresh }>；fresh=false 时这个实例是借来的，不要 destroy。
+  function loadModelFor(c, o, opts, still, reuse) {
+    return Live2DNet.loadOutfit(base, outfit(c, o), opts, reuse, still);
   }
 
   // 量出人物真实外框（模型自身坐标，缩放 1、位置 0）：各模型 index.json 的 layout 很不统一，
@@ -271,8 +266,9 @@
       r.render(m, { renderTexture: rt, clear: true, transform: new PIXI.Matrix(q, 0, 0, q, -bb.x * q, -bb.y * q) });
       var px = r.extract.pixels(rt);
       var top = -1, bottom = -1, left = tw, right = -1;
-      for (var y = 0; y < th; y++) {
-        for (var x = 0; x < tw; x++) {
+      // 每 2 像素扫一次：72 万次判断降到 18 万次，和逐像素的结果只差 1~2px
+      for (var y = 0; y < th; y += 2) {
+        for (var x = 0; x < tw; x += 2) {
           if (px[(y * tw + x) * 4 + 3] > 40) {
             if (top < 0) top = y;
             bottom = y;
@@ -282,6 +278,8 @@
         }
       }
       if (top < 0) return null;
+      bottom = Math.min(th - 1, bottom + 1);
+      right = Math.min(tw - 1, right + 1);
       return { x: bb.x + left / q, y: bb.y + top / q, w: (right - left + 1) / q, h: (bottom - top + 1) / q };
     } finally {
       rt.destroy(true);
@@ -320,9 +318,18 @@
     var seq = ++previewSeq;
     stageTip.hidden = false;
     stageTip.textContent = '加载中…';
-    return loadModelFor(c, o, { autoInteract: false })
-      .then(function (m) {
-        if (seq !== previewSeq) { m.destroy(); return; }
+    return loadModelFor(c, o, { autoInteract: false }, false, preview)
+      .then(function (res) {
+        var m = res.model;
+        if (seq !== previewSeq) { if (res.fresh) m.destroy(); return; }
+        if (!res.fresh) {
+          // 同一个模型只换了贴图：外框量过一次就够，直接按新衣服重画 —— 不闪、不跳、不重新加载
+          m.alpha = 1;
+          fitPreview();
+          stageTip.hidden = true;
+          Live2DNet.trim(Live2DNet.baseTexturesOf([preview, thumbModel]));
+          return;
+        }
         if (preview) { app.stage.removeChild(preview); preview.destroy(); }
         preview = m;
         m.alpha = 0;
@@ -337,11 +344,13 @@
           fitPreview();
           m.alpha = 1;
           stageTip.hidden = true;
+          Live2DNet.trim(Live2DNet.baseTexturesOf([preview, thumbModel]));
         }, 200);
       })
       .catch(function (err) {
         console.warn('[wardrobe] 预览加载失败：', err);
         if (seq === previewSeq) stageTip.textContent = '加载失败，点一下别的再试试';
+        if (preview) preview.alpha = 1;
       });
   }
 
@@ -351,6 +360,21 @@
     queue.push({ c: c, o: o, card: card });
     pump();
   }
+
+  // 提前把排队里靠前的几件贴图下下来，等轮到它们时就不用等网络了
+  // （一张贴图几百 KB，下载比渲染慢得多，所以这里多预取几张，让网络和渲染重叠起来）
+  function prefetchAhead() {
+    var n = 0;
+    for (var i = 0; i < queue.length && n < 6; i++) {
+      var job = queue[i];
+      if (job.c !== tab || thumbs[job.c + '-' + job.o]) continue;
+      var of = outfit(job.c, job.o);
+      if (!of || !of.textures) continue;
+      Live2DNet.prefetch(Live2DNet.textureURLs(base, of));
+      n++;
+    }
+  }
+
   function pump() {
     if (working || !queue.length || !app) return;
     // 优先画当前屏幕里看得见的卡片
@@ -363,31 +387,39 @@
     var key = job.c + '-' + job.o;
     if (thumbs[key] || job.c !== tab) { pump(); return; }
     working = true;
-    loadModelFor(job.c, job.o, { autoInteract: false, autoUpdate: false }, true)
-      .then(function (m) {
+    prefetchAhead();
+    // 同一个角色的所有衣服共用同一个模型实例（只换贴图）：
+    // Pio 87 件、Tia 63 件以前每张缩略图都要重新下载一遍 moc + 重新初始化模型，现在只做一次
+    loadModelFor(job.c, job.o, { autoInteract: false, autoUpdate: false }, true, thumbModel)
+      .then(function (res) {
+        var m = res.model;
+        if (res.fresh) {
+          if (thumbModel && thumbModel !== preview && thumbModel !== m) thumbModel.destroy();
+          thumbModel = m;
+        }
         m.update(500);                                   // 走一小段时间，让呼吸 / 眨眼等参数就位
         var box = measure(m);
         if (!box) throw new Error('空模型');
-        var res = 2, tw = THUMB_W * res, th = THUMB_H * res;
+        var res2 = 2, tw = THUMB_W * res2, th = THUMB_H * res2;
         var rt = PIXI.RenderTexture.create({ width: tw, height: th, resolution: 1 });
-        place(m, box, tw, th, 8 * res);
-        app.renderer.render(m, { renderTexture: rt, clear: true });
-        var url = app.renderer.extract.canvas(rt).toDataURL('image/png');
-        rt.destroy(true);
-        // 释放贴图（预览正在用的不动）
-        var keep = preview && preview.textures ? preview.textures.map(function (t) { return t.baseTexture; }) : [];
-        (m.textures || []).forEach(function (t) { if (keep.indexOf(t.baseTexture) < 0) t.destroy(true); });
-        m.destroy();
-        thumbs[key] = url;
+        try {
+          place(m, box, tw, th, 8 * res2);
+          app.renderer.render(m, { renderTexture: rt, clear: true });
+          thumbs[key] = app.renderer.extract.canvas(rt).toDataURL('image/png');
+        } finally {
+          rt.destroy(true);
+        }
         var img = job.card.querySelector('.wd-thumb');
-        if (img && document.body.contains(job.card)) img.innerHTML = '<img alt="" src="' + url + '">';
+        if (img && document.body.contains(job.card)) img.innerHTML = '<img alt="" src="' + thumbs[key] + '">';
+        // 贴图不再手动 destroy：模型实例要复用，贴图按 LRU 统一回收（正在用的不会动）
+        Live2DNet.trim(Live2DNet.baseTexturesOf([preview, thumbModel]));
       })
       .catch(function (err) {
         console.warn('[wardrobe] 缩略图失败：', key, err);
         var img = job.card.querySelector('.wd-thumb');
         if (img) img.innerHTML = '';
       })
-      .then(function () { working = false; setTimeout(pump, 30); });
+      .then(function () { working = false; setTimeout(pump, 0); });
   }
 
   /* ======================= 启动 ======================= */

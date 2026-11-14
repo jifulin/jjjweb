@@ -519,35 +519,52 @@
     tipsEl.style.left = Math.max(0, Math.min(w - tw, cx - tw / 2)) + 'px';
   }
 
-  // 读 index.json，按服装替换贴图，再交给 pixi-live2d-display
+  // 当前模型正在用的贴图（释放显存时不能碰）
+  function textureKeep() {
+    return model && model.textures ? model.textures.map(function (t) { return t.baseTexture; }) : [];
+  }
+
+  // 换装菜单就是「上一件 / 随机 / 下一件」，所以每次换完顺手把相邻两件的贴图先下载好：
+  // 用户真点的时候基本是从内存里取，快到来不及看见「换装中…」
+  function prefetchNeighbors() {
+    var list = cur() && cur().outfits;
+    if (!list || list.length < 2) return;
+    [oi + 1, oi - 1].forEach(function (i) {
+      var of = list[(i % list.length + list.length) % list.length];
+      if (of && of.textures) Live2DNet.prefetch(Live2DNet.textureURLs(base, of));
+    });
+  }
+
+  // 拿一套衣服。同一个模型（比如 Tia 的 63 件全部共用 Potion-Maker/Tia）只换贴图：
+  // cubism2 渲染时每帧从 model.textures 取 baseTexture 绑定，直接换数组元素就能换装，
+  // 不用重新下载 moc、不用重新初始化模型、也不用重新校正大小位置 —— 换装从「等一两秒」变成瞬间。
   function loadModel() {
     var outfit = cur().outfits[oi];
     if (!outfit) return Promise.reject(new Error('没有这个模型'));
     var seq = ++loadSeq;
-    var url = base + outfit.model + '/index.json';
-    return fetch(url)
-      .then(function (r) {
-        if (!r.ok) throw new Error('index.json HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function (json) {
-        json.url = url;                                   // 相对路径以它为基准
-        if (outfit.textures) json.textures = outfit.textures.slice();
-        return PIXI.live2d.Live2DModel.from(json, { autoInteract: false });
-      })
-      .then(function (m) {
-        if (seq !== loadSeq) { m.destroy(); return; }
-        if (model) { app.stage.removeChild(model); model.destroy(); }
-        model = m;
-        m.scale.set(1);
-        baseW = m.internalModel.width || m.width || 1;
-        baseH = m.internalModel.height || m.height || 1;
-        m.alpha = 0;                                      // 校正缩放 / 位置前先不显示
-        app.stage.addChild(m);
-        fit();
+    return Live2DNet.loadOutfit(base, outfit, { autoInteract: false }, model)
+      .then(function (res) {
+        var m = res.model;
+        if (seq !== loadSeq) { if (res.fresh) m.destroy(); return; }
+        if (!res.fresh) {
+          // 只换了贴图：__k / __dx / __dy / __box / __shift / __pass 全部沿用，
+          // layoutOverlay 会走 pass>=2 的推算分支，不再做 GPU 回读，人物也不会跳
+          fit();
+        } else {
+          if (model) { app.stage.removeChild(model); model.destroy(); }
+          model = m;
+          m.scale.set(1);
+          baseW = m.internalModel.width || m.width || 1;
+          baseH = m.internalModel.height || m.height || 1;
+          m.alpha = 0;                                    // 校正缩放 / 位置前先不显示
+          app.stage.addChild(m);
+          fit();
+        }
         state.c = ci; state.o = oi;                       // 记住用户的选择
         save();
         broadcast();
+        Live2DNet.trim(textureKeep());
+        prefetchNeighbors();
       });
   }
 
@@ -600,6 +617,9 @@
         clearTimeout(tipTimer);
         tipPriority = -1;
         if (onFail) onFail(err);
+        // 失败时可能停在一个 alpha=0 的中间状态（新模型刚加进舞台就出错了），
+        // 那样人物会一直看不见；这里兜底把现有的模型重新显示并补一次校正
+        if (model && !model.alpha) { model.alpha = 1; scheduleLayout(300); }
         showMessage('呜…模型加载失败了，待会儿再试试吧', 4000, 10);
         syncUI();
       })
