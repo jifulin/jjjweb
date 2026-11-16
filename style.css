@@ -1,16 +1,10 @@
 
-  /* 字体设置 */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
-
-@font-face {
-  font-family: 'Sarasa Gothic';
-  src: url('https://cdn.jsdelivr.net/gh/be5invis/Sarasa-Gothic@master/SarasaGothicSC-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-}
-
+  /* 字体设置：使用系统字体栈，首屏不再等待外部字体（Google Fonts / 整份中文 TTF）。
+     中文优先用各平台自带黑体，英文/数字沿用系统 UI 字体，观感接近且零网络请求。 */
 body {
-  font-family: 'Sarasa Gothic', 'Noto Sans SC', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Microsoft JhengHei", "Noto Sans CJK SC",
+    "Source Han Sans SC", sans-serif;
 }
 
 :root {
@@ -83,7 +77,6 @@ body {
   
   /* === 背景图片 === */
   body {
-    font-family: 'Noto Sans SC', sans-serif;
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;

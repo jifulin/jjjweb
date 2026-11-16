@@ -46,11 +46,17 @@ window.SITE_BG = 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%
 
 <title>吉急吉</title>
 <link rel="icon" type="image/png" href="https://p.qlogo.cn/gh/741215938/741215938/640">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!-- 提前和关键 CDN 建连：背景图 / 导航图标在 cdn.jsdmirror.com，头像在 p.qlogo.cn。
+     字体已改用系统字体栈（见 style.css），不再请求 Google Fonts / jsDelivr 的整份中文字体。 -->
+<link rel="preconnect" href="https://cdn.jsdmirror.com">
+<link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
+<link rel="preconnect" href="https://p.qlogo.cn">
+<link rel="dns-prefetch" href="https://p.qlogo.cn">
+<link rel="preload" as="image" href="https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%9F%E5%AF%BB1184.png" fetchpriority="high">
 <!-- 资源版本号：改完 style.css / player.js / live2d.js 记得把下面几处的 ?v= 一起改
      （站点走 Cloudflare，CSS/JS 边缘缓存 4 小时；不换版本号的话会出现「新 HTML + 旧 CSS」，
       看板娘容器拿不到 position:fixed，整页被顶下去一大块） -->
-<link rel="stylesheet" href="style.css?v=20261107a">
+<link rel="stylesheet" href="style.css?v=20261116a">
 
 </head>
 <body>
@@ -649,7 +655,12 @@ window.SITE_BG = 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%
     }
   }
   document.getElementById('hitokoto').addEventListener('click', fetchHitokoto);
-  fetchHitokoto();
+  // 一言是非首屏内容，等浏览器空闲再拉，避免和首屏渲染抢带宽
+  if (window.requestIdleCallback) {
+    requestIdleCallback(fetchHitokoto, { timeout: 3000 });
+  } else {
+    setTimeout(fetchHitokoto, 1800);
+  }
 
   // 运行时间计数器
   const startTime = new Date('2026-09-20T06:00:00+08:00');
@@ -765,10 +776,13 @@ window.SITE_BG = 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%
     }
   });
 
-  // 启动特效（樱花 + 粒子常驻）
-  if(!REDUCE_MOTION){
-    initSakura();
-    initParticles();
+  // 启动特效（樱花 + 粒子常驻）。特效纯装饰，延后到首屏渲染完成后再启动，
+  // 避免和首屏脚本 / 背景图抢主线程，让页面更早可交互。
+  function startEffects(){ if(!REDUCE_MOTION){ initSakura(); initParticles(); } }
+  if (window.requestIdleCallback) {
+    requestIdleCallback(startEffects, { timeout: 2500 });
+  } else {
+    setTimeout(startEffects, 1200);
   }
 </script>
 <!-- 原生对话框保证聚焦和 Esc 关闭；用户选择前不请求任何音乐资源。 -->
