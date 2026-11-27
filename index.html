@@ -3,28 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="吉急吉导航页 · 常用站点收藏，收藏本页面防失联">
+<meta property="og:title" content="吉急吉">
+<meta property="og:description" content="吉急吉导航页 · 常用站点收藏，收藏本页面防失联">
+<meta property="og:image" content="https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%9F%E5%AF%BB1184.png">
 
-<!-- ══════════════════════════════════════════════════════════════════════════
-     ★ 导航配置区 ★  想改导航，只改这一块就够了，下面的代码一律不用动
-
-     每行一个网站： { name: '名称', desc: '描述', url: '网址', icon: '图标' }
-       · icon  可以填图片网址，也可以直接填 emoji（如 '🎵'）；留空就显示名称首字
-       · desc  可以省略
-       · 想在当前标签页打开，给那一行补一个  newTab: false
-     删一行 = 少一个卡片，复制一行 = 多一个卡片，顺序就是显示顺序。
-
-     列数自动适配（NAV_COLUMNS = 'auto' 时）：
-       1~8 个  → 2 列        9~15 个 → 3 列（9 个正好 3×3）
-       16 个及以上 → 4 列（16 个正好 4×4）
-     想锁死列数就把 NAV_COLUMNS 改成 2、3 或 4。
-     上面算出的是「列数上限」，实际列数还要看屏幕宽度：
-       ≥1920px  最多 4 列 → 16 个就是 4×4
-       ≥1025px  最多 3 列 →  9 个就是 3×3
-       ≤1024px  最多 2 列 ← 平板 / 手机，和改造前完全一样
-       ≤420px   单列长条  ← 同上
-     多出来的列全靠内容区向两侧扩展放下，卡片尺寸一点都不缩；
-     左右会各留 390px 死区，不会压到看板娘和播放器上。
-     ══════════════════════════════════════════════════════════════════════════ -->
+<!-- ══════════ 导航配置区：改导航只改这一块，下面代码一律不用动 ══════════
+  每行一个：{ name:'名称', desc:'描述', url:'网址', icon:'图标' }
+    · icon 可填图片网址 / emoji（如 '🎵'），留空显示名称首字
+    · desc 可省略；想在当前标签页打开就补 newTab: false
+    · 删一行 = 少一个卡片，复制一行 = 多一个卡片，顺序即显示顺序
+    · 列数自动适配；想锁死就把 NAV_COLUMNS 改成 2 / 3 / 4
+  详细说明见 docs/mcp-nav-config.md ══════════════════════════════════════ -->
 <script>
 window.NAV_COLUMNS = 'auto';
 
@@ -33,594 +23,305 @@ window.NAV_LINKS = [
   { name: '博客',         desc: '个人博客站点',  url: 'https://jjjweb.top',       icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻1048.jpg' },
   { name: '🧲 查询',      desc: '资源查询工具',  url: 'https://whatslink.info/',     icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻1014.jpg' },
   { name: '网盘',         desc: '云端存储',      url: 'https://p.jijiji.me',        icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻1086.jpg' },
-  { name: '监控',         desc: '服务器监控',  url: 'https://komari.jijiji.me',            icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻575.jpg' },
-  { name: '待定',      desc: '未使用', url: 'https://jijiji.me',            icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻566.jpeg' },
-  { name: '图床',         desc: '图片托管服务',  url: 'https://image.jjjweb.top',      icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻748.jpg' },
-  { name: '画廊',         desc: '图片画廊',      url: 'https://image.wgty.top/browse/web',            icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻216.jpg' }
+  { name: '监控',         desc: '服务器监控',    url: 'https://komari.jijiji.me',   icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻575.jpg' },
+  { name: '待定',         desc: '未使用',        url: 'https://jijiji.me',          icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻566.jpeg' },
+  { name: '图床',         desc: '图片托管服务',  url: 'https://image.jjjweb.top',   icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻748.jpg' },
+  { name: '画廊',         desc: '图片画廊',      url: 'https://image.wgty.top/browse/web', icon: 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/f/真寻216.jpg' }
 ];
 
-/* ══ 背景图片 ══ 换图只改这一行，填网络图片地址（横图效果最好）；留空就只显示页面底色 */
+/* 背景图：填网络图片地址（横图效果最好）；留空就只显示页面底色 */
 window.SITE_BG = 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%9F%E5%AF%BB1184.png';
 </script>
-<!-- ════════════════════ 导航配置到此结束，以下无需改动 ════════════════════ -->
+<!-- ══════════════════════ 导航配置到此结束 ══════════════════════ -->
 
 <title>吉急吉</title>
 <link rel="icon" type="image/png" href="https://p.qlogo.cn/gh/741215938/741215938/640">
 <!-- 提前和关键 CDN 建连：背景图 / 导航图标在 cdn.jsdmirror.com，头像在 p.qlogo.cn。
-     字体已改用系统字体栈（见 style.css），不再请求 Google Fonts / jsDelivr 的整份中文字体。 -->
+     字体用系统字体栈，无外部字体请求。 -->
 <link rel="preconnect" href="https://cdn.jsdmirror.com">
 <link rel="dns-prefetch" href="https://cdn.jsdmirror.com">
 <link rel="preconnect" href="https://p.qlogo.cn">
 <link rel="dns-prefetch" href="https://p.qlogo.cn">
-<link rel="preload" as="image" href="https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%9F%E5%AF%BB1184.png" fetchpriority="high">
-<!-- 资源版本号：改完 style.css / player.js / live2d.js 记得把下面几处的 ?v= 一起改
-     （站点走 Cloudflare，CSS/JS 边缘缓存 4 小时；不换版本号的话会出现「新 HTML + 旧 CSS」，
-      看板娘容器拿不到 position:fixed，整页被顶下去一大块） -->
-<link rel="stylesheet" href="style.css?v=20261116a">
+<!-- 背景图只是装饰、不参与首屏布局：低优先级预取，别抢 HTML/CSS/JS 的带宽 -->
+<link rel="preload" as="image" href="https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%9F%E5%AF%BB1184.png" fetchpriority="low">
+<!-- 改完 style.css 记得把 ?v= 一起改：站点走 Cloudflare，CSS 边缘缓存 4 小时 -->
+<link rel="stylesheet" href="style.css?v=20261127d">
 
 </head>
 <body>
 
-<!-- 背景图片（固定一张，地址在 style.css 的 .bg-image 里） -->
+<!-- 背景层：图 + 遮罩 + 纯 CSS 氛围光，全部不吃点击 -->
 <div class="bg-image"></div>
-<!-- 压暗/渐变遮罩独立成层：若挂在 .bg-image 上会被叠加两次 -->
 <div class="bg-overlay"></div>
+<div class="bg-glow" aria-hidden="true"></div>
 
-<!-- Live2D 看板娘（仿原版 live2d-widget）：文字气泡 + 模型 + 竖排工具栏；模型本身不挡页面点击 -->
-<div class="live2d-wrap" id="live2dWrap" hidden>
-  <div class="waifu-tips" id="waifuTips" role="status" aria-live="polite"></div>
-  <canvas class="live2d-canvas" id="live2dCanvas" aria-hidden="true"></canvas>
-  <div class="waifu-tool" id="waifuTool" role="toolbar" aria-label="看板娘工具栏">
-    <button type="button" data-act="hitokoto" title="一言" aria-label="一言"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></button>
-    <button type="button" data-act="character" title="切换角色" aria-label="切换角色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg></button>
-    <button type="button" data-act="outfit" title="换装" aria-label="换装"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l3 2 3-2 5 3-2 5-2-1v11H8V10l-2 1-2-5 5-3z"/></svg></button>
-    <button type="button" data-act="photo" title="拍照" aria-label="拍照"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l1.5 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5L9 4zm3 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></button>
-    <button type="button" data-act="theme" title="切换主题" aria-label="切换主题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
-    <button type="button" data-act="info" title="关于" aria-label="关于"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 5h2v2h-2V7zm0 4h2v6h-2v-6z"/></svg></button>
-    <button type="button" data-act="quit" title="退出" aria-label="退出"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button>
-  </div>
-</div>
-<button class="waifu-toggle" id="waifuToggle" type="button" title="召唤看板娘" aria-label="召唤看板娘">看板娘</button>
+<!-- 右下角主题切换 -->
+<button id="themeBtn" class="theme-fab" type="button" aria-label="切换为浅色主题" aria-pressed="false">
+  <span class="fab-ico" aria-hidden="true">🌙</span>
+</button>
 
-<!-- 底部固定控件组：电脑端看板娘显示时收进看板娘工具栏（body.waifu-on 时隐藏），退出看板娘或在手机上才显示 -->
-<div class="fixed-bottom">
-  <button id="themeBtn" type="button" aria-label="切换为浅色主题" aria-pressed="false">🌙</button>
-</div>
+<div class="app-shell">
 
-<main class="container">
-  <!-- 头部 -->
-  <header class="header">
-    <div class="avatar-wrap">
-      <img class="avatar" src="https://p.qlogo.cn/gh/741215938/741215938/640" alt="">
+  <!-- ═══ HERO ═══ -->
+  <header class="hero header">
+    <div class="hero-copy">
+      <div class="hero-eyebrow"><span class="eyebrow-line"></span>WELCOME TO MY CORNER</div>
+      <p class="hero-greeting" id="greeting">欢迎回来</p>
+      <h1 class="hero-title">吉急吉</h1>
+      <p class="desc hero-desc">
+        <span>吉</span><span>急</span><span>吉</span><span>导</span><span>航</span><span>页</span><span>·</span><span>收</span><span>藏</span><span>本</span><span>页</span><span>面</span><span>防</span><span>失</span><span>联</span>
+      </p>
     </div>
-    <h1>吉急吉</h1>
-    <p class="desc">
-      <span>吉</span><span>急</span><span>吉</span><span>导</span><span>航</span><span>页</span><span>·</span><span>收</span><span>藏</span><span>本</span><span>页</span><span>面</span><span>防</span><span>失</span><span>联</span>
-    </p>
+    <div class="hero-visual">
+      <span class="avatar-orbit" aria-hidden="true"></span>
+      <img class="avatar" src="https://p.qlogo.cn/gh/741215938/741215938/640" alt="">
+      <span class="online-dot" title="在线"></span>
+    </div>
   </header>
 
-  <!-- 一言（音乐播放时这里会被 assets/lyrics.js 换成逐字歌词，停下自动还原） -->
-  <button class="hitokoto" id="hitokoto" type="button" title="点击刷新一言"><span class="hk-text" id="hitokotoText">加载中...</span></button>
-
-  <!-- 毛玻璃内容区 -->
-  <div class="glass-card">
-  <!-- 时间小组件 -->
-  <div class="widget-bar">
-    <div class="mini-widget">
-      <span class="icon">📅</span>
-      <span id="date"></span>
+  <!-- ═══ 状态条 ═══ -->
+  <div class="status-strip">
+    <div class="stat">
+      <span class="stat-ico" aria-hidden="true">📅</span>
+      <span class="stat-text"><span class="stat-label">今天</span><span class="stat-value" id="date"></span></span>
     </div>
-    <div class="mini-widget">
-      <span class="icon">🕐</span>
-      <span class="time" id="clock"></span>
+    <div class="stat">
+      <span class="stat-ico" aria-hidden="true">🕐</span>
+      <span class="stat-text"><span class="stat-label">此刻</span><span class="stat-value clock" id="clock"></span></span>
     </div>
-  </div>
-  
-  <!-- 标签 -->
-  <div class="tabs" role="tablist" aria-label="内容分类">
-    <button class="tab-btn active" id="tabNav" type="button" role="tab" aria-selected="true" aria-controls="tab-nav" tabindex="0" data-tab="nav">导航</button>
-    <button class="tab-btn" id="tabContact" type="button" role="tab" aria-selected="false" aria-controls="tab-contact" tabindex="-1" data-tab="contact">社群</button>
-  </div>
-  
-  <!-- 导航内容 -->
-  <div class="tab-content active" id="tab-nav" role="tabpanel" aria-labelledby="tabNav" tabindex="0">
-    <!-- 卡片由页头 NAV_LINKS 渲染生成，这里保持空即可 -->
-    <nav class="link-grid" id="linkGrid" aria-label="常用站点" data-cols="2"></nav>
-    <script>
-    /* 导航渲染：读取 window.NAV_LINKS 生成卡片，并按数量决定列数。
-       全部走 DOM API，配置里的文字不会被当成 HTML 解析。 */
-    (function () {
-      var grid = document.getElementById('linkGrid');
-      if (!grid) return;
-
-      var list = Array.isArray(window.NAV_LINKS) ? window.NAV_LINKS : [];
-      var frag = document.createDocumentFragment();
-
-      list.forEach(function (item) {
-        if (!item || !item.name && !item.url) return;
-
-        var a = document.createElement('a');
-        a.className = 'link-card';
-        a.href = item.url || '#';
-        if (item.newTab !== false) {
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        }
-
-        var iconBox = document.createElement('div');
-        iconBox.className = 'card-icon';
-        var icon = item.icon || '';
-        if (/^(https?:|data:|\/|\.{1,2}\/)/i.test(icon)) {
-          var img = document.createElement('img');
-          img.src = icon;
-          img.alt = '';
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          iconBox.appendChild(img);
-        } else {
-          iconBox.classList.add('is-text');
-          iconBox.textContent = icon || (item.name || '?').trim().charAt(0);
-        }
-
-        var info = document.createElement('div');
-        info.className = 'card-info';
-        var nameEl = document.createElement('div');
-        nameEl.className = 'card-name';
-        nameEl.textContent = item.name || '';
-        info.appendChild(nameEl);
-        if (item.desc) {
-          var descEl = document.createElement('div');
-          descEl.className = 'card-desc';
-          descEl.textContent = item.desc;
-          info.appendChild(descEl);
-        }
-
-        var arrow = document.createElement('span');
-        arrow.className = 'arrow';
-        arrow.textContent = '→';
-
-        a.appendChild(iconBox);
-        a.appendChild(info);
-        a.appendChild(arrow);
-        frag.appendChild(a);
-      });
-
-      grid.textContent = '';
-      grid.appendChild(frag);
-
-      /* 列数：1~8 → 2 列，9~15 → 3 列，16+ → 4 列；NAV_COLUMNS 可手动锁定 */
-      var n = grid.children.length;
-      var forced = parseInt(window.NAV_COLUMNS, 10);
-      var cols = (forced >= 1 && forced <= 4) ? forced : (n >= 16 ? 4 : (n >= 9 ? 3 : 2));
-      grid.setAttribute('data-cols', String(cols));
-      grid.setAttribute('data-count', String(n));
-      /* 列数同时写到 body 上：CSS 选不到父元素，.container 靠它决定加宽到多少 */
-      document.body.setAttribute('data-nav-cols', String(cols));
-    })();
-    </script>
-  </div>
-  
-  <!-- 联系内容 -->
-  <div class="tab-content" id="tab-contact" role="tabpanel" aria-labelledby="tabContact" tabindex="0" hidden>
-    <div class="contact-list">
-      <a href="https://qm.qq.com/q/Qpj8jxXnmW" class="contact-card" target="_blank" rel="noopener noreferrer">
-        <div class="contact-icon qqgrp"><img src="https://p.qlogo.cn/gh/741215938/741215938/100" alt="QQ群"></div>
-        <div class="contact-info">
-          <div class="contact-name">吉急吉交流群</div>
-          <div class="contact-desc">群号：741215938</div>
-        </div>
-      </a>
-      <a href="https://t.me/+IqggCLsv-kgzZmNl" class="contact-card" target="_blank" rel="noopener noreferrer">
-        <div class="contact-icon tg"><img src="https://p.qlogo.cn/gh/741215938/741215938/100" alt="Telegram"></div>
-        <div class="contact-info">
-          <div class="contact-name">吉急吉频道</div>
-          <div class="contact-desc">Telegram 频道</div>
-        </div>
-      </a>
+    <div class="stat">
+      <span class="stat-ico" aria-hidden="true">⚡</span>
+      <span class="stat-text"><span class="stat-label">已运行</span><span class="stat-value" id="uptime"></span></span>
     </div>
   </div>
-  
-  <footer class="footer"><a href="https://github.com/jifulin/mistgarden" target="_blank" rel="noopener noreferrer">吉急吉</a> · <span id="uptime"></span></footer>
-  </div><!-- /glass-card -->
-</main><!-- /container -->
+
+  <!-- ═══ 一言 ═══ -->
+  <button class="hitokoto" id="hitokoto" type="button" title="点击刷新一言">
+    <span class="q-left" aria-hidden="true">“</span>
+    <span class="hk-text" id="hitokotoText">加载中...</span>
+    <span class="q-right" aria-hidden="true">”</span>
+  </button>
+
+  <!-- ═══ 主面板 ═══ -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="tabs" role="tablist" aria-label="内容分类">
+        <button class="tab-btn active" id="tabNav" type="button" role="tab" aria-selected="true" aria-controls="tab-nav" tabindex="0" data-tab="nav">站点导航</button>
+        <button class="tab-btn" id="tabContact" type="button" role="tab" aria-selected="false" aria-controls="tab-contact" tabindex="-1" data-tab="contact">联系方式</button>
+      </div>
+      <span class="panel-count"><b id="navCount">8</b> 个站点</span>
+    </div>
+
+    <!-- 导航 -->
+    <div class="tab-content active" id="tab-nav" role="tabpanel" aria-labelledby="tabNav" tabindex="0">
+      <!-- 卡片由脚本读取 NAV_LINKS 渲染，这里保持空 -->
+      <nav class="link-grid" id="linkGrid" aria-label="常用站点"></nav>
+    </div>
+
+    <!-- 社群 -->
+    <div class="tab-content" id="tab-contact" role="tabpanel" aria-labelledby="tabContact" tabindex="0" hidden>
+      <div class="contact-list">
+        <a href="https://qm.qq.com/q/Qpj8jxXnmW" class="contact-card" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon qqgrp"><img src="https://p.qlogo.cn/gh/741215938/741215938/100" alt="QQ群"></span>
+          <span class="contact-info">
+            <span class="contact-name">吉急吉交流群</span>
+            <span class="contact-desc">群号：741215938</span>
+          </span>
+          <span class="contact-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://t.me/+IqggCLsv-kgzZmNl" class="contact-card" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon tg"><img src="https://p.qlogo.cn/gh/741215938/741215938/100" alt="Telegram"></span>
+          <span class="contact-info">
+            <span class="contact-name">吉急吉频道</span>
+            <span class="contact-desc">Telegram 频道</span>
+          </span>
+          <span class="contact-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <span class="footer-brand">吉急吉</span>
+      <span class="footer-sep">·</span>
+      <span>收藏本页，防失联</span>
+    </footer>
+  </section>
+
+</div>
 
 <script>
-  // 页面加载初始化
-  (function() {
-    const html = document.documentElement;
+(function () {
+  'use strict';
 
-    // 隐私模式 / 禁用存储时 sessionStorage 读写会抛 SecurityError，
-    // 一抛就会把下面整个初始化块（主题按钮的监听）全部中断，所以统一包一层
-    const store = {
-      get(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } },
-      set(key, value) { try { sessionStorage.setItem(key, value); } catch (e) { /* 存不了照样能用 */ } }
-    };
+  var html = document.documentElement;
 
-    // === 主题初始化：手动优先级 > 时间自动（会话级别）===
-    const savedTheme = store.get('theme');
-    if (savedTheme === 'light') {
+  /* 隐私模式 / 禁用存储时 sessionStorage 读写会抛错，统一包一层避免中断初始化 */
+  var store = {
+    get: function (key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } },
+    set: function (key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
+  };
+
+  /* === 主题：手动优先级 > 时间自动（会话级别）=== */
+  var savedTheme = store.get('theme');
+  if (savedTheme === 'light') {
+    html.setAttribute('data-theme', 'light');
+  } else if (savedTheme !== 'dark') {
+    var hour0 = new Date().getHours();
+    if (hour0 >= 6 && hour0 < 18) html.setAttribute('data-theme', 'light');
+  }
+  function syncThemeButton() {
+    var light = html.getAttribute('data-theme') === 'light';
+    var button = document.getElementById('themeBtn');
+    button.querySelector('.fab-ico').textContent = light ? '☀️' : '🌙';
+    button.setAttribute('aria-label', light ? '切换为深色主题' : '切换为浅色主题');
+    button.setAttribute('aria-pressed', String(light));
+    button.title = light ? '切换为深色主题' : '切换为浅色主题';
+  }
+  syncThemeButton();
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    if (html.getAttribute('data-theme') === 'light') {
+      html.removeAttribute('data-theme');
+      store.set('theme', 'dark');
+    } else {
       html.setAttribute('data-theme', 'light');
-    } else if (savedTheme !== 'dark') {
-      const hour = new Date().getHours();
-      if (hour >= 6 && hour < 18) html.setAttribute('data-theme', 'light');
-    }
-    function syncThemeButton() {
-      const light = html.getAttribute('data-theme') === 'light';
-      const button = document.getElementById('themeBtn');
-      // 图标显示「当前是什么」，无障碍名和 title 说「点了会变成什么」
-      button.textContent = light ? '☀️' : '🌙';
-      button.setAttribute('aria-label', light ? '切换为深色主题' : '切换为浅色主题');
-      button.setAttribute('aria-pressed', String(light));
-      button.title = light ? '切换为深色主题' : '切换为浅色主题';
+      store.set('theme', 'light');
     }
     syncThemeButton();
+  });
 
-    // === 背景图：地址在页头导航配置下面的 SITE_BG，这里只负责套用 ===
-    const bgEl = document.querySelector('.bg-image');
-    if (bgEl && window.SITE_BG) {
-      bgEl.style.backgroundImage = 'url("' + window.SITE_BG + '")';
-    }
-
-    // === 主题切换事件 ===
-    document.getElementById('themeBtn').addEventListener('click', function() {
-      if (html.getAttribute('data-theme') === 'light') {
-        html.removeAttribute('data-theme');
-        store.set('theme', 'dark');
-      } else {
-        html.setAttribute('data-theme', 'light');
-        store.set('theme', 'light');
-      }
-      syncThemeButton();
-    });
-
+  /* === 问候语：按小时说人话 === */
+  (function () {
+    var h = new Date().getHours();
+    var text = h < 5 ? '夜深了，注意休息' : h < 11 ? '早上好' : h < 14 ? '中午好' :
+               h < 18 ? '下午好' : h < 23 ? '晚上好' : '夜深了，注意休息';
+    document.getElementById('greeting').textContent = text;
   })();
 
-  // === 手机端底部布局：播放器收成左下角小按钮 + 底部控件组让位 ===
-  // 播放器高度会随歌词/歌单展开而变化，所以用 ResizeObserver 实时贴在它上方
-  // 注意：这段内联脚本在 .music-player（页面后半部分）之前执行，必须等 DOM 就绪
-  function setupMobileBottomUI() {
-    const mq = window.matchMedia('(max-width: 640px)');
-    const player = document.querySelector('.music-player');
-    const bar = document.querySelector('.fixed-bottom');
-    const btn = document.getElementById('musicToggle');
-    if (!player || !bar || !btn) return;
+  /* === 背景图：地址在导航配置下面的 SITE_BG === */
+  var bgEl = document.querySelector('.bg-image');
+  if (bgEl && window.SITE_BG) bgEl.style.backgroundImage = 'url("' + window.SITE_BG + '")';
 
-    // 音乐播放器完全按需加载：首访不请求播放器资源、歌单或音源。
-    let musicAssetsPromise = null;
-    let consentGranted = false;
-    const ask = document.getElementById('playAsk');
-    const askYes = document.getElementById('playAskYes');
-    const askNo = document.getElementById('playAskNo');
-    function acceptMusic() {
-      consentGranted = true;
-      player.dataset.playOnReady = 'true';
-      if (ask.open) ask.close();
-      apply(true);            // 只在用户点了「播放」之后请求播放器和音源
-    }
-    function declineMusic() {
-      if (ask.open) ask.close();   // 不启动脚本、歌单、音源或音乐播放器
-    }
-    function showPlayDialog() {
-      if (!ask || ask.open || consentGranted) return;
-      ask.showModal();
-      askNo.focus();          // 默认聚焦不会触发加载的选项
-    }
-    // 电脑端看板娘在场时，由她在气泡里问（常驻到用户选择为止）；
-    // 看板娘不在（手机、已退出、加载失败）或中途被关掉时，退回原来的弹窗。
-    function showPlayAsk() {
-      if (consentGranted) return;
-      const waifu = window.__live2dWidget;
-      if (waifu && waifu.askMusic({ accept: acceptMusic, decline: declineMusic, fallback: showPlayDialog })) return;
-      showPlayDialog();
-    }
-    function firstPlayAsk() {
-      const waifu = window.__live2dWidget;
-      if (!waifu) { showPlayDialog(); return; }
-      waifu.whenReady().then(function (ready) {
-        if (ready) showPlayAsk(); else showPlayDialog();
-      });
-    }
-    // 给看板娘用：没同意时她可以直接帮用户开始放歌；openPanel 打开左下角播放器
-    window.__mistMusicCtl = {
-      get consented() { return consentGranted; },
-      start: acceptMusic,
-      openPanel: function () { if (!open) togglePlayer(); }
-    };
-    askYes.addEventListener('click', acceptMusic);
-    askNo.addEventListener('click', declineMusic);
-    // 原生 dialog 的 Esc/cancel 也等同于关闭；没有同意就不会加载。
+  /* === 头部逐字动画：用 CSS 变量代替 16 条 nth-child === */
+  Array.prototype.forEach.call(document.querySelectorAll('.header .desc span'), function (span, i) {
+    span.style.animationDelay = (i * 0.3) + 's';
+  });
 
-    function loadScript(src) {
-      return new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = src;
-        script.onload = resolve;
-        script.onerror = () => { script.remove(); reject(new Error('脚本加载失败：' + src)); };
-        document.body.appendChild(script);
-      });
-    }
-    function loadMusicAssets() {
-      if (musicAssetsPromise) return musicAssetsPromise;
-      const slot = document.getElementById('musicPlayer');
-      slot.textContent = '🎵 正在加载音乐…';
-      const stylesheet = document.getElementById('aplayerStylesheet');
-      const styleReady = stylesheet ? Promise.resolve() : new Promise((resolve, reject) => {
-        const link = document.createElement('link');
-        link.id = 'aplayerStylesheet';
-        link.rel = 'stylesheet';
-        link.href = 'assets/APlayer.min.css?v=20260920c';
-        link.onload = resolve;
-        link.onerror = () => { link.remove(); reject(new Error('播放器样式加载失败')); };
-        document.head.insertBefore(link, document.querySelector('link[href^="style.css"]'));
-      });
-      musicAssetsPromise = styleReady
-        .then(() => window.APlayer ? null : loadScript('assets/APlayer.min.js?v=20260920c'))
-        .then(() => loadScript('assets/player.js?v=20261030a'))
-        .catch(error => {
-          console.warn('[music] 加载失败：', error);
-          slot.textContent = '🎵 加载失败，收起后可重试';
-          musicAssetsPromise = null;
-        });
-      return musicAssetsPromise;
+  /* === 导航渲染 === */
+  var grid = document.getElementById('linkGrid');
+  var list = Array.isArray(window.NAV_LINKS) ? window.NAV_LINKS : [];
+  var frag = document.createDocumentFragment();
+
+  list.forEach(function (item) {
+    if (!item || !item.name && !item.url) return;
+
+    var a = document.createElement('a');
+    a.className = 'link-card';
+    a.href = item.url || '#';
+    if (item.newTab !== false) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
     }
 
-    const BTN      = 44;      // 按钮的布局尺寸（固定；贴边靠 transform 缩小，命中区不缩水）
-    const DOCK_GAP = 2;       // 贴边后离屏幕边缘几像素
-    const DOCK_IN  = 14;      // 离边 ≤14px 判定为贴边
-    const DOCK_OUT = 28;      // 拉开 >28px 才脱离（滞回，免得在阈值上来回抖）
-    const clamp = function (v, min, max) { return Math.min(Math.max(v, min), max); };
-    let pos = null;                        // 按钮布局左上角（视口坐标）
-    let dock = { x: null, y: null };        // 当前贴住哪几条边
-    let open = false;
-    let side = 'left';                     // 展开时播放器贴哪边，跟着按钮走
-    let suppressClick = false;             // 刚拖完那一下不算点击
-    let drag = null;
-
-    /* --- 底部控件组：只在真被播放器压住时才抬起来；收起或桌面端用回 CSS 的 bottom: 20px --- */
-    function sync() {
-      if (!mq.matches || player.classList.contains('is-collapsed')) { bar.style.bottom = ''; return; }
-      placePlayer();                               // 播放器跟着按钮走，位置每次现算
-      bar.style.bottom = '';                       // 先归位再量，否则会拿上一次的抬高值自我反馈
-      const p = player.getBoundingClientRect();
-      const b = bar.getBoundingClientRect();
-      if (p.left < b.right && b.left < p.right && p.top < b.bottom && b.top < p.bottom) {
-        const lift = Math.round(window.innerHeight - p.top + 8);
-        if (lift <= window.innerHeight - 8) bar.style.bottom = lift + 'px';   // 抬起来也得留在屏幕里
-      }
-    }
-    /* --- 桌面端：手柄高度跟着播放器走（展开歌单/歌词变高时也保持一致） --- */
-    function syncHandle() {
-      if (!btn) return;
-      if (mq.matches) { btn.style.height = ''; return; }     // 手机端是 44×44，交回 CSS
-      const h = player.offsetHeight;
-      if (h) btn.style.height = Math.max(44, h) + 'px';
+    var iconBox = document.createElement('span');
+    iconBox.className = 'card-icon';
+    var icon = item.icon || '';
+    if (/^(https?:|data:|\/|\.{1,2}\/)/i.test(icon)) {
+      var img = document.createElement('img');
+      img.src = icon;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      iconBox.appendChild(img);
+    } else {
+      iconBox.classList.add('is-text');
+      iconBox.textContent = icon || (item.name || '?').trim().charAt(0);
     }
 
-    if (window.ResizeObserver) new ResizeObserver(function () { sync(); syncHandle(); }).observe(player);
-    window.addEventListener('resize', function () { clampBtn(); sync(); syncHandle(); });
-    sync();
-    syncHandle();
-    // 播放器内容是异步出来的（歌单、歌词、字体），补校准几次
-    [400, 1500, 3000].forEach(function (t) { setTimeout(function () { sync(); syncHandle(); }, t); });
-
-    /* --- 展开/收回：手机默认收起，不挡页脚 --- */
-    function apply(next) {
-      open = next;
-      if (!open && player.contains(document.activeElement)) btn.focus();
-      player.classList.toggle('is-collapsed', !open);
-      player.classList.toggle('is-right', side === 'right');
-      player.inert = !open;
-      player.setAttribute('aria-hidden', String(!open));
-      btn.textContent = open ? (mq.matches ? '✕' : '«') : '🎵';
-      const label = open ? '收起音乐播放器' : '展开音乐播放器';
-      btn.title = label;
-      btn.setAttribute('aria-label', label);
-      btn.setAttribute('aria-expanded', String(open));
-      btn.classList.toggle('is-drawer-open', open && !mq.matches);
-      if (open) { placePlayer(); if (consentGranted) loadMusicAssets(); }
-      sync();
-      if (open) armIdle(); else keepOpen();
+    var info = document.createElement('span');
+    info.className = 'card-info';
+    var nameEl = document.createElement('span');
+    nameEl.className = 'card-name';
+    nameEl.textContent = item.name || '';
+    info.appendChild(nameEl);
+    if (item.desc) {
+      var descEl = document.createElement('span');
+      descEl.className = 'card-desc';
+      descEl.textContent = item.desc;
+      info.appendChild(descEl);
     }
 
-    /* --- 桌面端抽屉：闲置（鼠标也不在上面）就自动收回贴边，点左边手柄再滑出 --- */
-    const IDLE_MS = 8000;                  // 多久没操作就收回去
-    let idleTimer = null;
-    let hovering = false;
-    function keepOpen() { clearTimeout(idleTimer); idleTimer = null; }
-    function armIdle() {
-      keepOpen();
-      if (mq.matches || !open || hovering || player.dataset.playOnReady === 'true') return;   // 音源尚未就绪时也不自动收起
-      if (player.querySelector('.pl-picker.is-open')) return;   // 歌单菜单开着（可能正在填自定义歌单）时不自动收起
-      idleTimer = setTimeout(function () { if (!mq.matches && !hovering && open) apply(false); }, IDLE_MS);
+    var arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+
+    a.appendChild(iconBox);
+    a.appendChild(info);
+    a.appendChild(arrow);
+    frag.appendChild(a);
+  });
+  grid.appendChild(frag);
+
+  /* 列数：1~8 → 2 列，9~15 → 3 列，16+ → 4 列；NAV_COLUMNS 可手动锁定 */
+  var n = grid.children.length;
+  var forced = parseInt(window.NAV_COLUMNS, 10);
+  var cols = (forced >= 1 && forced <= 4) ? forced : (n >= 16 ? 4 : (n >= 9 ? 3 : 2));
+  grid.setAttribute('data-cols', String(cols));
+  /* CSS 选不到父级，借 body 把列数传给 .app-shell */
+  document.body.setAttribute('data-nav-cols', String(cols));
+  document.getElementById('navCount').textContent = String(n);
+
+  /* === 时钟 + 运行计时：合并成一个定时器，每秒只写一次 DOM === */
+  var startTime = new Date('2026-09-20T06:00:00+08:00');
+  var lastSecond = -1;
+  function tick() {
+    var now = new Date();
+    var sec = now.getSeconds();
+    if (sec === lastSecond) return;
+    lastSecond = sec;
+
+    document.getElementById('clock').textContent =
+      now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById('date').textContent =
+      now.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+
+    var diff = now - startTime;
+    var el = document.getElementById('uptime');
+    if (diff < 0) {
+      el.textContent = '网站运行中';
+    } else {
+      var days = Math.floor(diff / 86400000);
+      var hours = Math.floor((diff % 86400000) / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      el.textContent = days + '天 ' + String(hours).padStart(2, '0') + ':' +
+        String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
     }
-    player.addEventListener('mouseenter', function () { hovering = true; keepOpen(); });
-    player.addEventListener('mouseleave', function () { hovering = false; armIdle(); });
-    player.addEventListener('mousemove', keepOpen);        // 动一下（拖进度条、翻歌单）就重新计时
-    player.addEventListener('click', armIdle);
-    btn.addEventListener('mouseenter', function () { if (!mq.matches) armIdle(); });
-
-    player.classList.toggle('is-drawer', !mq.matches);     // 抽屉的收起样式只在桌面端生效
-    apply(false);                                  // 所有设备默认收起，不触发资源加载
-    function togglePlayer() {
-      if (open) { apply(false); return; }
-      if (!consentGranted) { showPlayAsk(); return; }
-      apply(true);
-    }
-    btn.addEventListener('click', function () {
-      if (suppressClick) { suppressClick = false; return; }
-      togglePlayer();
-    });
-
-    /* --- 播放器跟着按钮走：放按钮下方，下方放不下就放上方，横向占满 --- */
-    function placePlayer() {
-      if (!mq.matches || !pos) return;
-      const h = player.offsetHeight || 131;
-      const gap = 6;
-      player.style.left = '10px';
-      player.style.right = '10px';
-      player.style.bottom = 'auto';
-      player.style.top = (pos.y + BTN + gap + h <= window.innerHeight - 8)
-        ? Math.round(pos.y + BTN + gap) + 'px'                  // 按钮下面放得下
-        : Math.round(Math.max(8, pos.y - gap - h)) + 'px';      // 否则放到按钮上面
-    }
-    function clearPlayerStyle() {
-      player.style.left = player.style.right = player.style.top = player.style.bottom = '';
-    }
-
-    /* --- 按钮可拖动：手机上未必有“刚好不挡东西”的位置，让用户自己挪（位置记在 localStorage）--- */
-    const POS_KEY = 'mistgarden-music-btn';
-
-    function readPos() {
-      try {
-        const v = localStorage.getItem(POS_KEY);
-        if (!v) return null;
-        const a = v.split(',');
-        const x = parseFloat(a[0]), y = parseFloat(a[1]);
-        return isFinite(x) && isFinite(y) ? { x: x, y: y } : null;
-      } catch (e) { return null; }
-    }
-
-    // 按 pos 写样式：靠边就吸到边上并缩小（滞回，免得在阈值上来回抖）
-    function layoutButton(remember) {
-      if (!mq.matches) return;
-      const nearX = pos.x <= DOCK_IN ? 'left'
-                  : pos.x + BTN >= window.innerWidth - DOCK_IN ? 'right' : null;
-      const nearY = pos.y <= DOCK_IN ? 'top'
-                  : pos.y + BTN >= window.innerHeight - DOCK_IN ? 'bottom' : null;
-      if (dock.x === 'left'   && pos.x > DOCK_OUT) dock.x = null;
-      if (dock.x === 'right'  && pos.x + BTN < window.innerWidth - DOCK_OUT) dock.x = null;
-      if (dock.y === 'top'    && pos.y > DOCK_OUT) dock.y = null;
-      if (dock.y === 'bottom' && pos.y + BTN < window.innerHeight - DOCK_OUT) dock.y = null;
-      if (nearX) dock.x = nearX;
-      if (nearY) dock.y = nearY;
-
-      let x = pos.x, y = pos.y;
-      if (dock.x === 'left')   x = DOCK_GAP;
-      if (dock.x === 'right')  x = window.innerWidth - BTN - DOCK_GAP;
-      if (dock.y === 'top')    y = DOCK_GAP;
-      if (dock.y === 'bottom') y = window.innerHeight - BTN - DOCK_GAP;
-      pos = { x: x, y: y };
-
-      btn.style.left = Math.round(x) + 'px';
-      btn.style.top = Math.round(y) + 'px';
-      btn.style.bottom = 'auto';
-      // 缩小的方向朝着贴着的那条边，看起来就是“缩到边上”
-      btn.classList.toggle('is-docked', !!(dock.x || dock.y));
-      btn.style.transformOrigin =
-        (dock.x === 'right' ? 'right' : dock.x === 'left' ? 'left' : 'center') + ' ' +
-        (dock.y === 'bottom' ? 'bottom' : dock.y === 'top' ? 'top' : 'center');
-
-      side = (x + BTN / 2 > window.innerWidth / 2) ? 'right' : 'left';
-      player.classList.toggle('is-right', side === 'right');
-      if (open) placePlayer();
-      if (remember) { try { localStorage.setItem(POS_KEY, Math.round(x) + ',' + Math.round(y)); } catch (e) {} }
-    }
-
-    function place(x, y, remember) {
-      if (!mq.matches) return;
-      pos = { x: clamp(x, 0, window.innerWidth - BTN), y: clamp(y, 0, window.innerHeight - BTN) };
-      layoutButton(remember);
-    }
-    // 屏幕旋转/缩放后把按钮拉回可视区
-    function clampBtn() {
-      if (!mq.matches || !pos) return;
-      place(pos.x, pos.y, true);
-    }
-
-    const saved = readPos();
-    if (saved && mq.matches) place(saved.x, saved.y, false);
-
-    btn.addEventListener('pointerdown', function (e) {
-      if (!mq.matches || e.button > 0) return;
-      // 必须拦默认行为：不拦的话浏览器会启动原生拖拽/选择，pointer 立刻被 cancel，拖动只跟一帧
-      if (e.cancelable) e.preventDefault();
-      if (!pos) { const r = btn.getBoundingClientRect(); pos = { x: r.left, y: r.top }; }
-      drag = { id: e.pointerId, dx: e.clientX - pos.x, dy: e.clientY - pos.y,
-               x0: e.clientX, y0: e.clientY, moved: false };
-      if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId);
-    });
-    btn.addEventListener('pointermove', function (e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      // 移动不超过 6px 当点击，避免手抖就把按钮挪走
-      if (!drag.moved && Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 6) return;
-      drag.moved = true;
-      btn.classList.add('is-dragging');
-      place(e.clientX - drag.dx, e.clientY - drag.dy, false);
-    });
-    function endDrag(e, cancelled) {
-      if (!drag || (e && e.pointerId !== drag.id)) return;
-      const moved = drag.moved;
-      drag = null;
-      btn.classList.remove('is-dragging');
-      if (moved) layoutButton(true);                       // 松手再存一次位置（贴边后的最终位置）
-      // 没拖动就是点了一下 = 开关。不用等 click：pointerdown 拦了默认行为后 click 不一定派发
-      if (!moved && !cancelled) togglePlayer();
-      suppressClick = true;                                // 真来了 click 也别再切一次
-      setTimeout(function () { suppressClick = false; }, 350);
-    }
-    btn.addEventListener('pointerup', function (e) { endDrag(e, false); });
-    btn.addEventListener('pointercancel', function (e) { endDrag(e, true); });
-
-    // 窗口从桌面缩到手机宽度（或反过来）时，跟着切到对应的默认状态
-    function onMq() {
-      if (!mq.matches) clearPlayerStyle();      // 回桌面端：位置交回 CSS，别留内联样式
-      player.classList.toggle('is-drawer', !mq.matches);
-      apply(open);
-      syncHandle();
-      armIdle();
-    }
-    if (mq.addEventListener) mq.addEventListener('change', onMq);
-    else if (mq.addListener) mq.addListener(onMq);
-
-    // 异步创建 audio 后再观察播放状态，不轮询、也不在首访初始化播放器。
-    let watchedAudio = null;
-    function watchAudio() {
-      const audio = player.querySelector('audio');
-      if (!audio || audio === watchedAudio) return;
-      watchedAudio = audio;
-      const mark = () => btn.classList.toggle('is-playing', !audio.paused);
-      ['play', 'pause', 'ended'].forEach(name => audio.addEventListener(name, mark));
-      mark();
-    }
-    document.addEventListener('mistgarden:music-ready', function () {
-      watchAudio();
-      if (open) armIdle();
-    });
-    firstPlayAsk();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupMobileBottomUI);
-  else setupMobileBottomUI();
+  tick();
+  setInterval(tick, 1000);
 
-  // === 页面运行时功能 ===
-  function updateClock() {
-    const now = new Date();
-    const time = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const date = now.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
-    document.getElementById('clock').textContent = time;
-    document.getElementById('date').textContent = date;
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
-  
-  // 可用键盘操作的标签页：点击、左右方向键、Home/End 都同步更新面板。
-  const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
-  function switchTab(nextButton, focusButton = false) {
-    tabButtons.forEach(button => {
-      const selected = button === nextButton;
+  /* === 标签页：点击 + 方向键 / Home / End === */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  function switchTab(nextButton, focusButton) {
+    tabButtons.forEach(function (button) {
+      var selected = button === nextButton;
       button.classList.toggle('active', selected);
       button.setAttribute('aria-selected', String(selected));
       button.tabIndex = selected ? 0 : -1;
-      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      var panel = document.getElementById(button.getAttribute('aria-controls'));
       panel.classList.toggle('active', selected);
       panel.hidden = !selected;
     });
     if (focusButton) nextButton.focus();
   }
-  tabButtons.forEach(button => button.addEventListener('click', () => switchTab(button)));
-  document.querySelector('.tabs').addEventListener('keydown', e => {
-    const current = tabButtons.indexOf(e.target);
+  tabButtons.forEach(function (button) {
+    button.addEventListener('click', function () { switchTab(button); });
+  });
+  document.querySelector('.tabs').addEventListener('keydown', function (e) {
+    var current = tabButtons.indexOf(e.target);
     if (current < 0) return;
-    let next = current;
+    var next = current;
     if (e.key === 'ArrowRight') next = (current + 1) % tabButtons.length;
     else if (e.key === 'ArrowLeft') next = (current - 1 + tabButtons.length) % tabButtons.length;
     else if (e.key === 'Home') next = 0;
@@ -629,137 +330,111 @@ window.SITE_BG = 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%
     e.preventDefault();
     switchTab(tabButtons[next], true);
   });
-  
-  // 一言
-  async function fetchHitokoto() {
-    try {
-      const resp = await fetch('https://v1.hitokoto.cn');
-      const data = await resp.json();
-      const el = document.getElementById('hitokoto');
-      // 只写内层 span：歌词层是它的兄弟节点，直接写 el.textContent 会把歌词层冲掉
-      document.getElementById('hitokotoText').textContent = data.hitokoto;
-      el.setAttribute('aria-label', '刷新一言：' + data.hitokoto);
-      if (data.from && !el.classList.contains('is-lyric')) el.title = `——《${data.from}》`;
-      // 白天模式一言两种可读配色
-      if (document.documentElement.getAttribute('data-theme') === 'light') {
-        if (Math.random() < 0.5) {
-          el.classList.add('hitokoto-alt');
-        } else {
-          el.classList.remove('hitokoto-alt');
+
+  /* === 一言：加 8 秒超时，网络差不让它一直挂着「加载中」 === */
+  var hitokotoBtn = document.getElementById('hitokoto');
+  var hitokotoText = document.getElementById('hitokotoText');
+  function fetchHitokoto() {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    fetch('https://v1.hitokoto.cn', ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (resp) { return resp.json(); })
+      .then(function (data) {
+        hitokotoText.textContent = data.hitokoto;
+        hitokotoBtn.setAttribute('aria-label', '刷新一言：' + data.hitokoto);
+        if (data.from) hitokotoBtn.title = '——《' + data.from + '》';
+        if (html.getAttribute('data-theme') === 'light') {
+          hitokotoBtn.classList.toggle('hitokoto-alt', Math.random() < 0.5);
         }
-      }
-    } catch (e) {
-      const el = document.getElementById('hitokoto');
-      document.getElementById('hitokotoText').textContent = '点击获取一句话';
-      el.setAttribute('aria-label', '刷新一言，当前加载失败');
-    }
+      })
+      .catch(function () {
+        hitokotoText.textContent = '点击获取一句话';
+        hitokotoBtn.setAttribute('aria-label', '刷新一言，当前加载失败');
+      })
+      .finally(function () { if (timer) clearTimeout(timer); });
   }
-  document.getElementById('hitokoto').addEventListener('click', fetchHitokoto);
-  // 一言是非首屏内容，等浏览器空闲再拉，避免和首屏渲染抢带宽
-  if (window.requestIdleCallback) {
-    requestIdleCallback(fetchHitokoto, { timeout: 3000 });
-  } else {
-    setTimeout(fetchHitokoto, 1800);
-  }
+  hitokotoBtn.addEventListener('click', fetchHitokoto);
+  /* 非首屏内容：等浏览器空闲再拉 */
+  if (window.requestIdleCallback) requestIdleCallback(fetchHitokoto, { timeout: 3000 });
+  else setTimeout(fetchHitokoto, 1800);
 
-  // 运行时间计数器
-  const startTime = new Date('2026-09-20T06:00:00+08:00');
-  function updateUptime() {
-    const now = new Date();
-    const diff = now - startTime;
-    if (diff < 0) {
-      document.getElementById('uptime').textContent = '网站运行中';
-      return;
-    }
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const mins = Math.floor((diff % 3600000) / 60000);
-    const secs = Math.floor((diff % 60000) / 1000);
-    const el = document.getElementById('uptime');
-    el.textContent = `网站已运行 ${days}天 ${String(hours).padStart(2,'0')}时 ${String(mins).padStart(2,'0')}分 ${String(secs).padStart(2,'0')}秒`;
-  }
-  updateUptime();
-  setInterval(updateUptime, 1000);
+  /* === 特效：樱花 + 粒子常驻共存 === */
+  var REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var sakuraTimer = null;       // 樱花生成定时器
+  var sakuraContainer = null;   // 樱花容器（只创建一次）
+  var particleRAF = null;
+  var particleDraw = null;
 
-  // === 特效系统：樱花 + 粒子常驻共存（已去掉切换开关，不再有开/关状态） ===
-  // 系统里开了「减少动态效果」就不放特效：这类用户对持续飘动敏感，也顺带省电
-  const REDUCE_MOTION = !!(window.matchMedia
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  let sakuraTimer = null;      // 樱花生成定时器句柄
-  let particleRAF = null;      // 粒子动画的 rAF 句柄
-  let particleDraw = null;     // 粒子绘制函数（标签页切回来时要重新起帧）
-
-  // 国家公祭日：12月13日全站灰色
-  (function checkMourning(){
-    const now = new Date();
-    if(now.getMonth()===11 && now.getDate()===13){
-      document.documentElement.classList.add('mourning');
-    }
+  /* 国家公祭日：12月13日全站灰色 */
+  (function () {
+    var now = new Date();
+    if (now.getMonth() === 11 && now.getDate() === 13) html.classList.add('mourning');
   })();
 
-  /* --- 樱花：纯 CSS 动画的 DOM 花瓣 --- */
-  function initSakura(){
-    if(sakuraTimer) return;                                   // 已在运行，避免重复初始化
-    const container = document.createElement('div');
-    container.id = 'sakura-container';
-    document.body.appendChild(container);
-
-    function createPetal(){
-      const p = document.createElement('div');
-      p.className = 'sakura-petal';
-      p.style.left = Math.random()*100 + 'vw';
-      p.style.animationDuration = (8 + Math.random()*7) + 's';
-      p.style.width = (14 + Math.random()*12) + 'px';
-      p.style.height = (18 + Math.random()*10) + 'px';
-      p.style.opacity = 0.6 + Math.random()*0.4;
-      p.style.setProperty('--drift', Math.floor(Math.random()*200 - 100));
-      p.style.transform = `rotate(${Math.random()*360}deg)`;
-      container.appendChild(p);
-      setTimeout(()=>p.remove(), 16000);
-    }
-    for(let i=0;i<30;i++) createPetal();
+  function createPetal() {
+    var p = document.createElement('div');
+    p.className = 'sakura-petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (8 + Math.random() * 7) + 's';
+    p.style.width = (14 + Math.random() * 12) + 'px';
+    p.style.height = (18 + Math.random() * 10) + 'px';
+    p.style.opacity = 0.6 + Math.random() * 0.4;
+    p.style.setProperty('--drift', Math.floor(Math.random() * 200 - 100));
+    p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+    sakuraContainer.appendChild(p);
+    setTimeout(function () { p.remove(); }, 16000);
+  }
+  function startSakuraInterval() {
+    if (sakuraTimer) return;
+    for (var i = 0; i < 30; i++) createPetal();
     sakuraTimer = setInterval(createPetal, 300);
   }
+  function stopSakuraInterval() {
+    if (sakuraTimer) { clearInterval(sakuraTimer); sakuraTimer = null; }
+  }
+  function initSakura() {
+    if (sakuraContainer) return;
+    sakuraContainer = document.createElement('div');
+    sakuraContainer.id = 'sakura-container';
+    document.body.appendChild(sakuraContainer);
+    startSakuraInterval();
+  }
 
-  /* --- 粒子：canvas 2D --- */
-  function initParticles(){
-    if(particleDraw) return;                                  // 已在运行，避免重复初始化
-    const canvas = document.createElement('canvas');
+  function initParticles() {
+    if (particleDraw) return;
+    var canvas = document.createElement('canvas');
     canvas.id = 'particles-canvas';
     document.body.appendChild(canvas);
-    const ctx = canvas.getContext('2d');
-    let w, h;
-    const particles = [];
-
-    function resize(){
+    var ctx = canvas.getContext('2d');
+    var w, h;
+    var particles = [];
+    function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
     }
     resize();
     window.addEventListener('resize', resize);
 
-    // 粒子数按屏幕面积给：小屏少放一些，别让手机白白烧电
-    const count = Math.min(120, Math.max(40, Math.round(w * h / 16000)));
-    for(let i=0;i<count;i++){
+    var count = Math.min(120, Math.max(40, Math.round(w * h / 16000)));
+    for (var i = 0; i < count; i++) {
       particles.push({
-        x: Math.random()*w,
-        y: Math.random()*h,
-        vx: (Math.random()-0.5)*0.6,
-        vy: (Math.random()-0.5)*0.6,
-        r: 1 + Math.random()*2
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        r: 1 + Math.random() * 2
       });
     }
-
-    particleDraw = function draw(){
-      ctx.clearRect(0,0,w,h);
+    particleDraw = function draw() {
+      ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      for(const p of particles){
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
         p.x += p.vx; p.y += p.vy;
-        if(p.x<0||p.x>w) p.vx*=-1;
-        if(p.y<0||p.y>h) p.vy*=-1;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
         ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
       particleRAF = requestAnimationFrame(particleDraw);
@@ -767,43 +442,26 @@ window.SITE_BG = 'https://cdn.jsdmirror.com/gh/lqay-cn/cdn@main/img/zx/h/%E7%9C%
     particleRAF = requestAnimationFrame(particleDraw);
   }
 
-  /* --- 标签页切到后台就停掉粒子，切回来再接着画（别在后台空转烧 CPU） --- */
-  document.addEventListener('visibilitychange', function(){
-    if(document.hidden){
-      if(particleRAF){ cancelAnimationFrame(particleRAF); particleRAF = null; }
-    }else if(particleDraw && !particleRAF){
-      particleRAF = requestAnimationFrame(particleDraw);
+  /* 切到后台就停掉两种特效，切回来再续上（樱花只重启定时器，不重建容器） */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      stopSakuraInterval();
+      if (particleRAF) { cancelAnimationFrame(particleRAF); particleRAF = null; }
+    } else {
+      if (sakuraContainer) startSakuraInterval();
+      if (particleDraw && !particleRAF) particleRAF = requestAnimationFrame(particleDraw);
     }
   });
 
-  // 启动特效（樱花 + 粒子常驻）。特效纯装饰，延后到首屏渲染完成后再启动，
-  // 避免和首屏脚本 / 背景图抢主线程，让页面更早可交互。
-  function startEffects(){ if(!REDUCE_MOTION){ initSakura(); initParticles(); } }
-  if (window.requestIdleCallback) {
-    requestIdleCallback(startEffects, { timeout: 2500 });
-  } else {
-    setTimeout(startEffects, 1200);
+  /* 特效是纯装饰：等首屏渲染完再启动 */
+  function startEffects() {
+    if (REDUCE_MOTION) return;
+    initSakura();
+    initParticles();
   }
+  if (window.requestIdleCallback) requestIdleCallback(startEffects, { timeout: 2500 });
+  else setTimeout(startEffects, 1200);
+})();
 </script>
-<!-- 原生对话框保证聚焦和 Esc 关闭；用户选择前不请求任何音乐资源。 -->
-<dialog class="play-ask" id="playAsk" aria-labelledby="playAskTitle" aria-describedby="playAskDesc">
-  <div class="play-ask-card">
-    <div class="play-ask-icon" aria-hidden="true">🎵</div>
-    <h2 class="play-ask-title" id="playAskTitle">要播放背景音乐吗？</h2>
-    <p class="play-ask-desc" id="playAskDesc">点击播放将加载播放器并开始播放歌曲；关闭则不会加载音乐。</p>
-    <div class="play-ask-btns">
-      <button class="play-ask-btn primary" id="playAskYes" type="button">▶ 播放</button>
-      <button class="play-ask-btn" id="playAskNo" type="button">关闭</button>
-    </div>
-  </div>
-</dialog>
-<!-- 音乐入口：用户同意播放后才加载 APlayer、歌单和音源 -->
-<div class="music-player is-collapsed" id="musicPanel" role="region" aria-label="音乐播放器" aria-hidden="true" inert>
-  <div id="musicPlayer" aria-live="polite">🎵 点击展开以加载音乐</div>
-</div>
-<button class="music-toggle" id="musicToggle" type="button" aria-expanded="false" aria-controls="musicPanel" aria-label="展开音乐播放器" title="展开音乐播放器">🎵</button>
-<script src="assets/lyrics.js?v=20261030a"></script>
-<script src="assets/live2d-net.js?v=20261115c"></script>
-<script src="assets/live2d.js?v=20261115a"></script>
 </body>
 </html>
